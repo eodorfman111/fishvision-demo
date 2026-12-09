@@ -10,7 +10,7 @@ import tempfile
 import time
 import zipfile
 import re
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -169,9 +169,25 @@ h1 { font-size: 1.8rem !important; }
 }
 footer { visibility: hidden; }
 
-/* ── sticky mobile CTA ─── */
+/* ── sticky mobile CTA ───
+   Styles used to live only inside the max-width query. Above 768px the
+   markup had no rules at all, so it rendered as a plain link under the
+   contact card. Hide the bar (and Streamlit's markdown wrapper) by
+   default; the query below turns it into the fixed bottom bar. */
+.mobile-sticky-cta,
+[data-testid="stMarkdown"]:has(.mobile-sticky-cta) {
+    display: none !important;
+}
 @media (max-width: 768px) {
+    [data-testid="stMarkdown"]:has(.mobile-sticky-cta) {
+        display: block !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
     .mobile-sticky-cta {
+        display: block !important;
         position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
         background: linear-gradient(90deg, #00b4d8, #0077b6);
         padding: 13px 20px; text-align: center;
@@ -1458,7 +1474,7 @@ def main() -> None:
     st.markdown("---")
     st.markdown(
         "<div style='text-align:center;font-size:0.72rem;color:#64748b;padding-bottom:0.5rem'>"
-        "© 2025 Leo Dorfman / FishVision AI</div>",
+        f"© {date.today().year} Leo Dorfman / FishVision AI</div>",
         unsafe_allow_html=True,
     )
     col_tos, col_pp = st.columns(2)
